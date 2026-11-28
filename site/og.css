@@ -1,0 +1,16 @@
+/* 1200x630 social preview cards, rendered by og.mjs. Not deployed. */
+html,body.og{width:1200px;height:630px;overflow:hidden}
+body.og{padding:56px 64px;display:flex;flex-direction:column;justify-content:space-between;border-top:12px solid var(--accent)}
+.og .kicker{font-size:22px;margin:0 0 14px}
+.og h1{margin:0;font-size:80px;line-height:1.02}
+.og-term{display:grid;grid-template-columns:560px 1fr;gap:48px;align-items:center}
+.og-art,.og-tile{background:var(--surface);border:2px solid var(--line);border-radius:16px;overflow:hidden}
+.og-art svg,.og-tile svg{display:block;width:100%;height:auto;background:var(--bg)}
+.og-long h1{font-size:60px}
+.og-def{font-size:28px;line-height:1.35;color:var(--muted);margin:20px 0 0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.og-home h1{font-size:72px}
+body.og:has(.og-home){padding-top:44px;padding-bottom:40px}
+.og-lead{font-size:24px;line-height:1.35;color:var(--muted);margin:12px 0 24px;max-width:62ch}
+.og-tiles{display:grid;grid-template-columns:repeat(3,300px);gap:24px}
+.og-foot{display:flex;justify-content:space-between;align-items:baseline;margin:0;font:500 22px var(--font-m);color:var(--muted)}
+.og-brand{font:700 26px var(--font-d);color:var(--ink)}

@@ -1,0 +1,68 @@
+/* Layout idea: drafting-sheet cards on a quiet paper ground; orange marks the named feature. */
+:root{
+  --bg:#f4f5f2; --surface:#ffffff; --ink:#16202b; --muted:#566272; --line:#d9dcd5;
+  --accent:#d9480f; --accent-soft:rgba(217,72,15,.28);
+  --ft:#eef1f4; --fl:#cfd6de; --fr:#b3bdc8; --fi:#98a4b2; --stroke:#2a3644;
+  --ax-x:#d1344a; --ax-y:#2f9e44; --ax-z:#1c7ed6;
+  --font-d:"Bricolage Grotesque",system-ui,sans-serif;
+  --font-b:"IBM Plex Sans",system-ui,sans-serif;
+  --font-m:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10161d; --surface:#18212b; --ink:#e8edf2; --muted:#9aa7b6; --line:#2a3644;
+    --accent:#ff8a4c; --accent-soft:rgba(255,138,76,.30);
+    --ft:#4a5767; --fl:#364352; --fr:#27323f; --fi:#1c252f; --stroke:#aab6c4;
+    --ax-x:#ff6b81; --ax-y:#69db7c; --ax-z:#74c0fc; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10161d; --surface:#18212b; --ink:#e8edf2; --muted:#9aa7b6; --line:#2a3644;
+  --accent:#ff8a4c; --accent-soft:rgba(255,138,76,.30);
+  --ft:#4a5767; --fl:#364352; --fr:#27323f; --fi:#1c252f; --stroke:#aab6c4;
+  --ax-x:#ff6b81; --ax-y:#69db7c; --ax-z:#74c0fc; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--font-b)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.top{padding:44px 0 20px;border-bottom:1px solid var(--line)}
+.kicker{font:500 12px var(--font-m);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+h1{font:700 clamp(32px,6vw,52px)/1.05 var(--font-d);margin:0 0 12px;text-wrap:balance}
+.lead{max-width:62ch;color:var(--muted);margin:0 0 22px}
+#q{width:100%;max-width:520px;padding:12px 14px;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px}
+#q:focus-visible,.chip:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font:500 13px var(--font-m);padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{font:400 13px var(--font-m);color:var(--muted);margin:14px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;padding:24px 0 40px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.card svg{display:block;width:100%;height:auto;background:var(--bg);border-bottom:1px solid var(--line)}
+.body{padding:14px 16px 18px;display:flex;flex-direction:column;gap:8px}
+.group{font:500 11px var(--font-m);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.card h2{font:700 24px/1.1 var(--font-d);margin:0;text-wrap:balance}
+.aka{font:400 12px var(--font-m);color:var(--muted);margin:0}
+.def{margin:0}
+.note{margin:0;padding:8px 10px;border-left:3px solid var(--accent);background:var(--bg);font-size:14px;color:var(--muted)}
+.empty,.foot{color:var(--muted);font-size:14px}
+.foot{padding-bottom:40px}
+/* svg parts */
+.ft{fill:var(--ft)} .fl{fill:var(--fl)} .fr{fill:var(--fr)} .fi{fill:var(--fi)}
+.fbg{fill:var(--bg)} .fs{fill:var(--surface)}
+.ft,.fl,.fr,.fi,.fbg,.fs,.hl,.hlf,.ln{stroke:var(--stroke);stroke-width:1.2;stroke-linejoin:round}
+.hl{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+.hlf{fill:var(--accent);stroke:var(--accent)}
+.ln{fill:none}
+.ac{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round}
+.dash{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-dasharray:5 4}
+.dk{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3}
+.dot{fill:var(--stroke)}
+.adot{fill:var(--accent);stroke:var(--surface);stroke-width:1.5}
+.lbl{font:500 12px var(--font-m);fill:var(--accent)}
+.lbl2{font:400 11px var(--font-m);fill:var(--muted)}
+.lead-l{stroke:var(--accent);stroke-width:1.4;fill:none}
+@media (prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-2px)}}
+.card[hidden]{display:none}

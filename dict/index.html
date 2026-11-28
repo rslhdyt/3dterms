@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Terms Dictionary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="kicker">Visual glossary</p>
+    <h1>3D Terms Dictionary</h1>
+    <p class="lead">Modeling and 3D printing vocabulary. In every drawing, the orange part is the thing the term names.</p>
+    <div class="tools">
+      <label class="sr" for="q">Search terms</label>
+      <input id="q" type="search" placeholder="Search a term, e.g. fillet, shell, manifold" autocomplete="off">
+      <div id="chips" class="chips" role="group" aria-label="Filter by group"></div>
+    </div>
+    <p id="count" class="count" aria-live="polite"></p>
+  </div>
+</header>
+<main class="wrap">
+  <div id="grid" class="grid"></div>
+  <p id="empty" class="empty" hidden>No term matches that search. Try a shorter word.</p>
+</main>
+<footer class="wrap foot">
+  <p>Drawings are simplified isometric sketches. Names differ between programs; the "Also called" line lists common alternatives.</p>
+</footer>
+<script src="helpers.js"></script>
+<script src="art1.js"></script>
+<script src="art2.js"></script>
+<script src="art3.js"></script>
+<script src="terms.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
